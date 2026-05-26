@@ -1,0 +1,43 @@
+%% Wireframes simplificados basados en MUI - Task Manager ICE
+graph TB
+  subgraph MainScreen [Pantalla Principal]
+    A[AppBar: "Gestor ICE" + Crear Tarea]
+    B[TaskForm (Paper)\nTextField + Button]
+    C[FilterBar \nSelect + Toggle + Search]
+    D[TaskList (Grid/List)]
+    E[StatsDisplay (Chips)]
+    A --> B --> C --> D
+    E --> D
+  end
+
+  subgraph TaskCardView [TaskCard]
+    TC1[Card: Descripción]
+    TC2[Chips: Impact / Confidence / Ease / Score]
+    TC3[Actions: Toggle / Delete / More]
+    TC1 --> TC2 --> TC3
+  end
+
+  subgraph ModalView [PriorityModal (Dialog)]
+    M1[Impact: 8]
+    M2[Confidence: 7]
+    M3[Ease: 6]
+    M4[Score: 7.00]
+    M5[Razonamiento IA (Texto)]
+    M6[Actions: Confirmar / Editar / Descartar]
+    M1 --> M2 --> M3 --> M4 --> M5 --> M6
+  end
+
+  subgraph DetailView [TaskDetailDrawer]
+    D1[Título]
+    D2[Descripción completa]
+    D3[Razonamiento IA]
+    D4[Fecha / Metadata]
+    D1 --> D2 --> D3 --> D4
+  end
+
+  MainScreen --> TaskCardView
+  MainScreen --> ModalView
+  MainScreen --> DetailView
+
+
+%% Nota: Exporta este archivo con mermaid-cli o mermaid.live para obtener PNG

@@ -1,0 +1,20 @@
+%% Diagrama: Proceso crear tarea - Task Manager ICE
+flowchart TD
+  A[Usuario abre app] --> B[Escribe descripción en TaskForm]
+  B --> C[Click Crear Tarea]
+  C --> D[Deshabilitar form + mostrar LoadingSpinner]
+  D --> E[LLamada a IA vía useIceCalculator]
+  E --> F{Respuesta IA válida?}
+  F -- Sí --> G[Parsea impact/confidence/ease]
+  G --> H[Calcula score y crea objeto temporal Task]
+  H --> I[Mostrar PriorityModal con valores ICE]
+  I --> J{Usuario acción}
+  J -- Confirmar --> K[Guardar Task en useTasks; actualizar localStorage]
+  J -- Editar --> L[Volver a TaskForm con descripción editable]
+  J -- Descartar --> M[Cerrar modal, no guardar]
+  F -- No --> N[Mostrar ErrorBanner con opciones Reintentar / Usar por defecto]
+  N -- Reintentar --> E
+  N -- Usar por defecto --> H
+  K --> O[Mostrar toast éxito y actualizar TaskList]
+  L --> D
+  M --> B

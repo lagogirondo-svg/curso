@@ -1,0 +1,14 @@
+%% Diagrama: Navegación del usuario - Task Manager ICE
+flowchart LR
+  Start((Inicio)) --> Main[MainLayout / TaskList]
+  Main --> |Crear/Editar| Form[TaskForm]
+  Main --> |Filtrar| Filters[FilterBar]
+  Main --> |Ver detalle| Drawer[TaskDetailDrawer]
+  Form --> |Enviar| Modal[PriorityModal]
+  Modal --> |Confirmar| Main
+  Modal --> |Editar| Form
+  Drawer --> |Cerrar| Main
+  Main --> |Eliminar| Confirm[ConfirmDialog] --> Main
+  Main --> |Toggle| Main
+  Main --> |Ir a Stats| Stats[StatsView] --> Main
+  Main ---|Logout/Salir| End((Fin))
